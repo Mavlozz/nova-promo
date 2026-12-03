@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вставка Nova RP под твой промокод</title>
+<meta name="description" content="Бесплатно: впиши свой промокод Nova RP и скачай готовую анимированную вставку для видео и стрима.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mavlozz.github.io/nova-promo/"><meta property="og:title" content="Вставка Nova RP под твой промокод">
+<meta property="og:description" content="6 стилей, прозрачный фон, 60 кадров, до 4K. Бесплатно, от канала Mavlo Shadow."><meta property="og:image" content="https://mavlozz.github.io/nova-promo/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 3h21l-7 26H2z' fill='%23FFC400'/%3E%3Cpath d='M13 9h10l-4 14H9z' fill='%23171003'/%3E%3C/svg%3E">
+<style>
+/* layout: preview stage on the left (the thing being made), a short form on the right, three save buttons under the stage */
+:root { color-scheme: dark; --bg: #0E0A03; --panel: #191307; --field: #241B09; --line: #3C2F12; --fg: #FFF7DF; --mut: #BBA978; --y: #FFC400; --yd: #E39B00; --ink: #171003; --bad: #FF8A6B;
+  --disp: 'M900', 'Montserrat', 'Arial Black', sans-serif; --body: 'M500', 'Montserrat', 'Segoe UI', sans-serif; --bold: 'M700', 'Montserrat', 'Segoe UI', sans-serif; --sk: -11.8deg; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1480px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; justify-content: space-between; }
+h1 { font: 400 clamp(24px, 3vw, 38px)/1.1 var(--disp); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 b { font-weight: 400; color: var(--y); }
+a { color: var(--y); }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 20px; align-items: start; }
+@media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); } }
+.left { display: grid; gap: 14px; min-width: 0; }
+#stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #2a2a2a center / cover; }
+#stage[data-bg=black] { background: #000 !important; }
+#stage[data-bg=grid] { background: repeating-conic-gradient(#4a4a4a 0 25%, #5e5e5e 0 50%) 0 0 / 40px 40px !important; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; transform: scaleY(-1); }
+#ld { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; margin: 0; padding: 20px; font: 400 clamp(20px, 3vw, 34px)/1.25 var(--disp); } .copy { min-height: 80vh; display: grid; place-content: center; gap: 14px; text-align: center; font: 400 clamp(20px, 3vw, 34px)/1.25 var(--disp); overflow-wrap: anywhere; } .bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.bar input[type=range] { flex: 1 1 220px; min-width: 0; accent-color: var(--y); }
+button { font: 15px/1.2 var(--bold); color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+button:hover { border-color: var(--y); }
+button:disabled { opacity: .45; cursor: default; border-color: var(--line); }
+:focus-visible { outline: 3px solid var(--y); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg label { position: relative; padding: 9px 14px; cursor: pointer; font-size: 15px; color: var(--mut); }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg label:has(:checked) { background: var(--y); color: var(--ink); font-family: var(--bold); }
+.seg label:has(:focus-visible) { outline: 3px solid var(--fg); outline-offset: -3px; }
+.save { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.save button { position: relative; isolation: isolate; border: 0; background: none; color: var(--ink); padding: 16px 30px; text-align: left; display: grid; gap: 3px; min-height: 86px; align-content: center; }
+.save button::before { content: ""; position: absolute; inset: 0 9px; z-index: -1; background: linear-gradient(#FFD64A, var(--y) 50%, #F4B000); border-radius: 8px; transform: skewX(var(--sk)); }
+.save button:hover:not(:disabled)::before { background: #FFDC63; }
+.save strong { font: 400 19px/1.1 var(--disp); }
+.save span { font: 14px/1.3 var(--body); }
+#prog { display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+#prog[hidden] { display: none; }
+#prog .track { height: 12px; border-radius: 6px; background: var(--field); overflow: hidden; }
+#prog .track i { display: block; height: 100%; width: 0; background: var(--y); }
+#prog .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; font-variant-numeric: tabular-nums; }
+form { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 18px; min-width: 0; }
+.f { display: grid; gap: 6px; min-width: 0; }
+.f > label, legend { font: 15px/1.3 var(--bold); padding: 0; }
+input[type=text], select { width: 100%; min-width: 0; font: 17px/1.3 var(--body); color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; }
+input[type=text]:focus, select:focus { border-color: var(--y); outline: none; }
+#code { font: 400 34px/1.15 var(--disp); padding: 12px 14px; color: var(--y); letter-spacing: .01em; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
+.chk { display: flex; gap: 10px; align-items: center; font-size: 15px; cursor: pointer; }
+.chk input { width: 20px; height: 20px; accent-color: var(--y); flex: none; }
+details { border-top: 1px solid var(--line); padding-top: 14px; }
+summary { cursor: pointer; font: 16px/1.3 var(--bold); color: var(--y); }
+details > div { display: grid; gap: 16px; padding-top: 16px; }
+#msg.boot { animation: boot 0s 3s both; }
+@keyframes boot { from { visibility: hidden; } to { visibility: visible; } }
+#msg { color: var(--bad); font-size: 15px; min-height: 1.4em; margin: 0; }
+.hint { color: var(--mut); font-size: 14px; margin: 0; }
+body[data-style=reg] .coin, body[data-style=phone] .coin, body[data-style=news] .words { display: none; }
+.seg.four { display: grid; grid-template-columns: 1fr 1fr; }
+.seg.four label { text-align: center; }
+@media (max-width: 1000px) { .left { display: contents; } #stage, .bar { order: 0; } form { order: 1; } .save, #prog, #msg { order: 2; } }
+body:not([data-fam]) .famf { display: none; }
+footer { color: var(--mut); font-size: 14px; display: grid; gap: 6px; max-width: 78ch; }
+footer p { margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Плашка <b>Nova</b> под твой промокод</h1>
+    <span>Сделал канал <a href="https://www.youtube.com/@MMavlo?sub_confirmation=1" target="_blank" rel="noopener">Mavlo Shadow</a>. Новости GTA 5 RP в <a href="https://t.me/mmavlo" target="_blank" rel="noopener">Telegram</a></span>
+  </header>
+  <main>
+    <div class="left">
+      <div id="stage" data-bg="game"><p id="ld" role="status">Загружаю…</p></div>
+      <div class="bar">
+        <button id="play" type="button">Пауза</button>
+        <input id="seek" type="range" min="0" max="12.65" step="0.01" value="0" aria-label="Момент ролика">
+        <button id="snd" type="button">Звук выключен</button>
+        <div class="seg" role="radiogroup" aria-label="Фон для просмотра">
+          <label><input type="radio" name="pbg" id="pbg-game" value="game" checked>Игра</label>
+          <label><input type="radio" name="pbg" id="pbg-black" value="black">Чёрный</label>
+          <label><input type="radio" name="pbg" id="pbg-grid" value="grid">Клетка</label>
+        </div>
+      </div>
+      <div class="save" id="save">
+        <button type="button" data-kind="mov" disabled><strong>Скачать MOV</strong><span>Прозрачный фон. Premiere Pro, After Effects</span></button>
+        <button type="button" data-kind="webm" disabled><strong>Скачать WebM</strong><span>Прозрачный фон. OBS, лёгкий файл</span></button>
+        <button type="button" data-kind="mp4" disabled><strong>Скачать MP4</strong><span id="mp4note">Чёрный фон. Telegram, Discord</span></button>
+      </div>
+      <div id="prog" hidden>
+        <div class="track"><i id="pbar"></i></div>
+        <div class="row"><span id="ptxt">Готовлю</span><button id="stop" type="button">Отменить</button></div>
+      </div>
+      <p id="msg" role="status"></p>
+    </div>
+    <form id="form" autocomplete="off">
+      <fieldset><legend>Стиль</legend>
+        <div class="seg four" role="radiogroup" aria-label="Стиль плашки">
+          <label><input type="radio" name="style" id="style-coin" value="coin" checked>Монета</label>
+          <label><input type="radio" name="style" id="style-reg" value="reg">Регистрация</label>
+          <label><input type="radio" name="style" id="style-phone" value="phone">Телефон</label>
+          <label><input type="radio" name="style" id="style-vault" value="vault">Сейф</label>
+          <label><input type="radio" name="style" id="style-glass" value="glass">Стекло</label>
+          <label><input type="radio" name="style" id="style-news" value="news">Новости</label>
+        </div>
+      </fieldset>
+      <div class="f"><label for="code">Твой промокод</label><input id="code" type="text" maxlength="20" spellcheck="false" value="MAVLO"></div>
+      <fieldset><legend>Первый бонус</legend><div class="two"><input id="bonus1" type="text" maxlength="16" value="$100.000" aria-label="Первый бонус"><input id="cap1" type="text" maxlength="24" value="ЗА 5 УРОВЕНЬ" aria-label="Подпись к первому бонусу"></div></fieldset>
+      <fieldset><legend>Второй бонус</legend><div class="two"><input id="bonus2" type="text" maxlength="20" value="NOVA PRIME" aria-label="Второй бонус"><input id="cap2" type="text" maxlength="24" value="НА 7 ДНЕЙ" aria-label="Подпись ко второму бонусу"></div></fieldset>
+      <fieldset><label class="chk"><input id="fam" type="checkbox">Призыв вступить в семью</label>
+        <div class="two famf"><input id="famName" type="text" maxlength="14" value="" placeholder="Название семьи" aria-label="Название семьи"><input id="famCap" type="text" maxlength="24" value="" placeholder="Сервер" aria-label="Подпись к семье, например сервер"></div>
+      </fieldset>
+      <p class="hint">Проверь бонусы своего промокода: у разных медиа они могут отличаться.</p>
+      <fieldset><legend>Фон для MP4</legend>
+        <div class="seg" role="radiogroup" aria-label="Фон для MP4">
+          <label><input type="radio" name="mbg" id="mbg-black" value="black" checked>Чёрный</label>
+          <label><input type="radio" name="mbg" id="mbg-blue" value="blue">Синий</label>
+          <label><input type="radio" name="mbg" id="mbg-green" value="green">Зелёный</label>
+        </div>
+        <p class="hint">Синий и зелёный убираются хромакеем. Для жёлтой плашки лучше синий.</p>
+      </fieldset>
+      <details>
+        <summary>Ещё настройки</summary>
+        <div>
+          <div class="two">
+            <div class="f"><label for="size">Размер</label><select id="size"><option value="1920">1080p</option><option value="2560">1440p</option><option value="3840">4K</option></select></div>
+            <div class="f"><label for="fps">Кадров в секунду</label><select id="fps"><option>30</option><option selected>60</option><option>120</option></select></div>
+          </div>
+          <label class="chk"><input id="withsnd" type="checkbox" checked>Добавить звук в файл</label>
+          <label class="chk"><input id="upper" type="checkbox" checked>Писать заглавными буквами</label>
+          <label class="chk"><input id="crown" type="checkbox" checked>Корона у второго бонуса</label>
+          <div class="f coin"><label for="label1">Надпись над промокодом</label><input id="label1" type="text" maxlength="30" value="ВВОДИ ПРОМОКОД"></div>
+          <div class="f"><label for="cmd">Команда в чате</label><input id="cmd" type="text" maxlength="16" value="/PROMO"></div>
+          <div class="f coin"><label for="label2">Надпись перед командой</label><input id="label2" type="text" maxlength="24" value="ИЛИ В ЧАТ"></div>
+          <fieldset class="coin words"><legend>Слова вокруг бонусов</legend><div class="two"><input id="word1" type="text" maxlength="14" value="ПОЛУЧИ" aria-label="Слово сверху"><input id="word2" type="text" maxlength="14" value="БОНУСЫ" aria-label="Слово снизу"></div></fieldset>
+          <button id="reset" type="button">Вернуть как было</button>
+        </div>
+      </details>
+    </form>
+  </main>
+  <footer>
+    <p>Видео делает твой компьютер прямо в браузере. Твои данные никуда не отправляются.</p>
+    <p>Открывай в Chrome, Edge, Яндекс Браузере или Opera. Если зашёл из Telegram или Discord, нажми «Открыть в браузере». Не закрывай вкладку, пока идёт сохранение.</p>
+    <p>Готовые видео используй свободно. Сам сайт копировать и перезаливать нельзя. © Mavlo Shadow, 2026.</p>
+    <p>Это не официальный инструмент Nova RP. Логотип NOVA принадлежит проекту. Библиотека сохранения видео: Mediabunny (MPL-2.0), шрифт Montserrat (OFL). Звуки: Kenney.nl, клавиши aliyahb и Sadiquecat с Freesound (CC0).</p>
+  </footer>
+</div>
+<script>(async()=>{const e=document.getElementById("ld"),t=location,n=()=>{const e=document.querySelector(".wrap"),t=document.createElement("div"),n=document.createElement("a");t.className="copy",t.textContent="Генератор работает только на своём сайте",n.href=n.textContent="https://mavlozz.github.io/nova-promo/",n.target="_top",t.append(document.createElement("br"),n),e.replaceChildren(t)};if(top!==self||!crypto.subtle||"file:"===t.protocol)return n();let o=0;try{const n=new Promise((e,t)=>{const n=document.createElement("script");n.src="mediabunny.min.js",n.onload=e,n.onerror=()=>t(new Error("Не загрузилась часть сайта")),document.head.append(n)});n.catch(()=>{});const r=await fetch("engine.bin?v=af92bb4397");if(!r.ok)throw new Error("сервер ответил "+r.status);const a=new Uint8Array(4688698),c=r.body.getReader();let s=0;for(;;){const{done:t,value:n}=await c.read();if(t)break;if(s+n.length>a.length)throw new Error("сайт обновился, нажми Ctrl+F5");a.set(n,s),s+=n.length,e.textContent="Загружаю "+Math.floor(s/a.length*100)+" %"}if(s!==a.length)throw new Error("загрузка оборвалась, обнови страницу");await n,o=1;const i=new TextEncoder,l=await crypto.subtle.importKey("raw",i.encode([t.hostname,t.pathname.split("/")[1].toLowerCase(),"plashka"].join("|")),"PBKDF2",!1,["deriveKey"]),d=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:a.slice(0,16),iterations:15e4},l,{name:"AES-GCM",length:256},!1,["decrypt"]),m=await crypto.subtle.decrypt({name:"AES-GCM",iv:a.slice(16,28)},d,a.slice(28));o=2;const p=JSON.parse(await new Response(new Blob([m]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text());new Function("DATA",p.j)(p.d)}catch(t){if(1===o)return n();e.textContent="Страница не запустилась: "+t.message,window.__err=String(t.stack||t)}})();</script>
+</body>
+</html>

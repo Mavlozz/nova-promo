@@ -70,6 +70,7 @@ body[data-style=reg] .coin, body[data-style=phone] .coin, body[data-style=news] 
 .seg.four label { text-align: center; }
 @media (max-width: 1000px) { .left { display: contents; } #stage, .bar { order: 0; } form { order: 1; } .save, #prog, #msg { order: 2; } }
 body:not([data-fam]) .famf { display: none; }
+body:not([data-style=reg]) .regf { display: none; }
 footer { color: var(--mut); font-size: 14px; display: grid; gap: 6px; max-width: 78ch; }
 footer p { margin: 0; }
 </style>
@@ -115,6 +116,12 @@ footer p { margin: 0; }
           <label><input type="radio" name="style" id="style-news" value="news">Новости</label>
         </div>
       </fieldset>
+      <fieldset class="regf"><legend>Персонаж</legend>
+        <div class="seg four" role="radiogroup" aria-label="Персонаж">
+          <label><input type="radio" name="hero" id="hero-guy" value="guy" checked>Парень</label>
+          <label><input type="radio" name="hero" id="hero-girl" value="girl">Девушка</label>
+        </div>
+      </fieldset>
       <div class="f"><label for="code">Твой промокод</label><input id="code" type="text" maxlength="20" spellcheck="false" value="MAVLO"></div>
       <fieldset><legend>Первый бонус</legend><div class="two"><input id="bonus1" type="text" maxlength="16" value="$100.000" aria-label="Первый бонус"><input id="cap1" type="text" maxlength="24" value="ЗА 5 УРОВЕНЬ" aria-label="Подпись к первому бонусу"></div></fieldset>
       <fieldset><legend>Второй бонус</legend><div class="two"><input id="bonus2" type="text" maxlength="20" value="NOVA PRIME" aria-label="Второй бонус"><input id="cap2" type="text" maxlength="24" value="НА 7 ДНЕЙ" aria-label="Подпись ко второму бонусу"></div></fieldset>
@@ -156,6 +163,6 @@ footer p { margin: 0; }
     <p>Это не официальный инструмент Nova RP. Логотип NOVA принадлежит проекту. Библиотека сохранения видео: Mediabunny (MPL-2.0), шрифт Montserrat (OFL). Звуки: Kenney.nl, клавиши aliyahb и Sadiquecat с Freesound (CC0).</p>
   </footer>
 </div>
-<script>(async()=>{const e=document.getElementById("ld"),t=location,n=()=>{const e=document.querySelector(".wrap"),t=document.createElement("div"),n=document.createElement("a");t.className="copy",t.textContent="Генератор работает только на своём сайте",n.href=n.textContent="https://mavlozz.github.io/nova-promo/",n.target="_top",t.append(document.createElement("br"),n),e.replaceChildren(t)};if(top!==self||!crypto.subtle||"file:"===t.protocol)return n();let o=0;try{const n=new Promise((e,t)=>{const n=document.createElement("script");n.src="mediabunny.min.js",n.onload=e,n.onerror=()=>t(new Error("Не загрузилась часть сайта")),document.head.append(n)});n.catch(()=>{});const r=await fetch("engine.bin?v=c2641890f2");if(!r.ok)throw new Error("сервер ответил "+r.status);const a=new Uint8Array(4688698),c=r.body.getReader();let s=0;for(;;){const{done:t,value:n}=await c.read();if(t)break;if(s+n.length>a.length)throw new Error("сайт обновился, нажми Ctrl+F5");a.set(n,s),s+=n.length,e.textContent="Загружаю "+Math.floor(s/a.length*100)+" %"}if(s!==a.length)throw new Error("загрузка оборвалась, обнови страницу");await n,o=1;const i=new TextEncoder,l=await crypto.subtle.importKey("raw",i.encode([t.hostname,t.pathname.split("/")[1].toLowerCase(),"plashka"].join("|")),"PBKDF2",!1,["deriveKey"]),d=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:a.slice(0,16),iterations:15e4},l,{name:"AES-GCM",length:256},!1,["decrypt"]),m=await crypto.subtle.decrypt({name:"AES-GCM",iv:a.slice(16,28)},d,a.slice(28));o=2;const p=JSON.parse(await new Response(new Blob([m]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text());new Function("DATA",p.j)(p.d)}catch(t){if(1===o)return n();e.textContent="Страница не запустилась: "+t.message,window.__err=String(t.stack||t)}})();</script>
+<script>(async()=>{const e=document.getElementById("ld"),t=location,n=()=>{const e=document.querySelector(".wrap"),t=document.createElement("div"),n=document.createElement("a");t.className="copy",t.textContent="Генератор работает только на своём сайте",n.href=n.textContent="https://mavlozz.github.io/nova-promo/",n.target="_top",t.append(document.createElement("br"),n),e.replaceChildren(t)};if(top!==self||!crypto.subtle||"file:"===t.protocol)return n();let o=0;try{const n=new Promise((e,t)=>{const n=document.createElement("script");n.src="mediabunny.min.js",n.onload=e,n.onerror=()=>t(new Error("Не загрузилась часть сайта")),document.head.append(n)});n.catch(()=>{});const r=await fetch("engine.bin?v=9c7408308b");if(!r.ok)throw new Error("сервер ответил "+r.status);const a=new Uint8Array(4776856),c=r.body.getReader();let s=0;for(;;){const{done:t,value:n}=await c.read();if(t)break;if(s+n.length>a.length)throw new Error("сайт обновился, нажми Ctrl+F5");a.set(n,s),s+=n.length,e.textContent="Загружаю "+Math.floor(s/a.length*100)+" %"}if(s!==a.length)throw new Error("загрузка оборвалась, обнови страницу");await n,o=1;const i=new TextEncoder,l=await crypto.subtle.importKey("raw",i.encode([t.hostname,t.pathname.split("/")[1].toLowerCase(),"plashka"].join("|")),"PBKDF2",!1,["deriveKey"]),d=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:a.slice(0,16),iterations:15e4},l,{name:"AES-GCM",length:256},!1,["decrypt"]),m=await crypto.subtle.decrypt({name:"AES-GCM",iv:a.slice(16,28)},d,a.slice(28));o=2;const p=JSON.parse(await new Response(new Blob([m]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text());new Function("DATA",p.j)(p.d)}catch(t){if(1===o)return n();e.textContent="Страница не запустилась: "+t.message,window.__err=String(t.stack||t)}})();</script>
 </body>
 </html>
